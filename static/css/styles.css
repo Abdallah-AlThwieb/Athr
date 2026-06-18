@@ -193,3 +193,77 @@ i:hover {
 .question-box .form-check-label {
   color: #000 !important;
 }
+
+/* ===================================================================
+   Modern UI refresh (2025) — appended layer, loads last so it wins
+   =================================================================== */
+:root{
+  --a-bg:#f1f6f4; --a-ink:#0f2417; --a-muted:#5b7568;
+  --a-primary:#059669; --a-primary-2:#0d9488; --a-accent:#10b981;
+  --a-grad:linear-gradient(135deg,#059669 0%,#0d9488 60%,#14b8a6 120%);
+  --a-shadow:0 10px 30px -14px rgba(5,80,55,.25);
+  --a-shadow-lg:0 24px 60px -22px rgba(13,148,136,.4);
+  --a-radius:18px;
+}
+body:not(.dark-mode){
+  background:
+    radial-gradient(900px 460px at 90% -8%, rgba(16,185,129,.16), transparent 60%),
+    radial-gradient(800px 420px at 0% 0%, rgba(13,148,136,.12), transparent 55%),
+    var(--a-bg)!important;
+  color:var(--a-ink);
+  font-family:"Cairo","Tajawal",system-ui,sans-serif;
+  min-height:100vh;
+}
+body:not(.dark-mode) > .container{ background:transparent; }
+
+/* Top bar / brand */
+body:not(.dark-mode) .d-flex.justify-content-between h4{
+  font-weight:900; font-size:1.5rem; margin:0;
+  background:var(--a-grad); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.d-flex.justify-content-between.align-items-center{
+  background:rgba(255,255,255,.8); backdrop-filter:blur(10px);
+  border:1px solid rgba(15,36,23,.06); border-radius:16px; padding:.7rem 1.1rem!important;
+  box-shadow:var(--a-shadow);
+}
+#toggle-theme{ border-radius:999px!important; }
+
+/* Headings */
+h2,h3{ font-weight:900!important; letter-spacing:-.01em; }
+h2.text-center{ margin-top:.4rem; }
+.text-primary{ color:var(--a-primary)!important; }
+
+/* Buttons */
+.btn{ border-radius:999px!important; font-weight:700!important; transition:transform .18s ease, box-shadow .18s ease!important; }
+.btn-success,.btn-primary{ background-image:var(--a-grad)!important; border:0!important; box-shadow:0 12px 26px -12px rgba(13,148,136,.6)!important; }
+.btn-success:hover,.btn-primary:hover{ transform:translateY(-2px); box-shadow:var(--a-shadow-lg)!important; }
+.btn-outline-danger{ border-radius:999px!important; }
+.btn-sm{ padding:.35rem .9rem!important; }
+
+/* Cards */
+.card{ border:1px solid rgba(15,36,23,.06)!important; border-radius:var(--a-radius)!important;
+  box-shadow:var(--a-shadow)!important; transition:transform .2s ease, box-shadow .2s ease!important; }
+.card:hover{ transform:translateY(-4px); box-shadow:var(--a-shadow-lg)!important; }
+
+/* Login / forms centered card */
+form.card{ max-width:440px; margin:1.5rem auto!important; padding:2rem!important; }
+.form-control,.form-select{ border-radius:12px!important; padding:.7rem .9rem!important; border:1.5px solid rgba(15,36,23,.14)!important; }
+.form-control:focus,.form-select:focus{ border-color:var(--a-primary)!important; box-shadow:0 0 0 4px rgba(16,185,129,.16)!important; }
+.form-label{ font-weight:700; color:#334b3f; }
+
+/* Tables / leaderboard */
+.table{ border-radius:16px; overflow:hidden; box-shadow:var(--a-shadow); background:#fff; }
+.table thead th,.table-dark th{ background:var(--a-grad)!important; color:#fff!important; border:0!important; font-weight:800; vertical-align:middle; }
+.table td,.table th{ vertical-align:middle; }
+.table-hover tbody tr:hover{ background:rgba(16,185,129,.06)!important; }
+.table .btn{ box-shadow:none!important; }
+
+/* Question editor rows as soft panels */
+form.row.g-2, .row.g-2{ background:#fff; border:1px solid rgba(15,36,23,.06); border-radius:16px; padding:1rem!important; box-shadow:var(--a-shadow); }
+
+/* Flash modern */
+.flash{ border-radius:14px!important; box-shadow:var(--a-shadow); border:0!important; }
+.flash.success{ background:#dcfce7!important; color:#065f46!important; }
+
+/* Footer link to register */
+a{ color:var(--a-primary); font-weight:600; }
